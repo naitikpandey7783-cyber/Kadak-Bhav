@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Kadak Bhav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B3D66; --navy-dark:#082B49; --saffron:#FF9933; --green:#138808;
+    --bg:#F3F6F9; --card:#FFFFFF; --border:#E3E9EF; --text:#1A2430; --muted:#5B6B7A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;background:#0b0b0b;}
+  body{font-family:'Roboto',sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px 0;}
+
+  .device{
+    width:380px;height:800px;background:var(--bg);border-radius:36px;
+    overflow:hidden;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.5);
+    border:8px solid #111;display:flex;flex-direction:column;
+  }
+  .notch{
+    position:absolute;top:8px;left:50%;transform:translateX(-50%);
+    width:120px;height:22px;background:#111;border-radius:14px;z-index:30;
+  }
+  .statusbar{
+    background:var(--navy-dark);color:#fff;font-size:12px;font-weight:500;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 22px 4px;flex-shrink:0;
+  }
+  .tricolor{height:4px;display:flex;flex-shrink:0;}
+  .tricolor span{flex:1;}
+  .tricolor .s{background:var(--saffron);} .tricolor .w{background:#fff;} .tricolor .g{background:var(--green);}
+
+  .appbar{
+    background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;
+    gap:12px;flex-shrink:0;
+  }
+  .appbar .mark{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .appbar .titles{flex:1;}
+  .appbar .name{font-size:15px;font-weight:700;line-height:1.2;}
+  .appbar .sub{font-size:10.5px;color:#C9D9E8;}
+  .icon-btn{
+    width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);
+    display:flex;align-items:center;justify-content:center;border:0;color:#fff;
+    font-size:15px;cursor:pointer;flex-shrink:0;position:relative;
+  }
+  .icon-btn:active{background:rgba(255,255,255,.22);}
+  .id-strip{
+    background:#EEF3F7;padding:7px 16px;display:flex;align-items:center;gap:6px;
+    font-size:10.5px;color:#24476b;border-bottom:1px solid #dde5ec;flex-shrink:0;
+  }
+
+  .content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+  .view{display:none;padding:14px 16px 90px;}
+  .view.active{display:block;}
+
+  .ticker-wrap{background:#0F1A2A;overflow:hidden;padding:8px 0;margin:0 -16px 14px;}
+  .ticker{display:flex;white-space:nowrap;animation:scroll 16s linear infinite;width:max-content;}
+  .ticker span{color:var(--saffron);font-size:11.5px;padding-right:28px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  .hero-card{background:var(--navy);color:#fff;border-radius:14px;padding:16px;margin-bottom:16px;}
+  .hero-card .lbl{font-size:11px;color:#C9D9E8;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+  .hero-card h2{font-size:17px;font-weight:700;margin-bottom:10px;}
+  .hero-card .btn{background:var(--saffron);color:#3a2000;font-size:12.5px;font-weight:700;padding:9px 16px;border-radius:8px;display:inline-block;}
+
+  .section-title{font-size:12.5px;font-weight:700;color:var(--navy);margin:4px 0 10px;text-transform:uppercase;letter-spacing:.03em;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+  .tile{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center;}
+  .tile .ic{width:36px;height:36px;border-radius:9px;background:#EAF1F8;color:var(--navy);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:17px;}
+  .tile h3{font-size:12.5px;font-weight:700;margin-bottom:2px;}
+  .tile p{font-size:10px;color:var(--muted);}
+
+  .list-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;}
+  .list-card .ic{width:30px;height:30px;border-radius:8px;background:#EAF1F8;color:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;}
+  .list-card.warn .ic{background:#FDECEC;color:#C23B3B;}
+  .list-card h3{font-size:13px;font-weight:700;margin-bottom:2px;}
+  .list-card p{font-size:11.5px;color:var(--muted);}
+
+  .profile-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;margin-bottom:14px;}
+  .avatar{width:60px;height:60px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;margin:0 auto 10px;}
+  .profile-card h2{font-size:15px;margin-bottom:2px;}
+  .profile-card p{font-size:11.5px;color:var(--muted);}
+  .verified{display:inline-flex;align-items:center;gap:4px;background:#EAF7EC;color:var(--green);font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:999px;margin-top:8px;}
+
+  .row-item{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:12.5px;}
+  .row-item span:first-child{color:var(--muted);}
+  .row-item span:last-child{font-weight:600;}
+
+  .bottomnav{
+    position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);
+    display:flex;padding:6px 4px 8px;z-index:20;
+  }
+  .navbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--muted);font-size:9.5px;font-weight:600;padding:6px 0;cursor:pointer;}
+  .navbtn .ic{font-size:19px;}
+  .navbtn.active{color:var(--navy);}
+
+  .fab{
+    position:absolute;right:16px;bottom:78px;width:48px;height:48px;border-radius:50%;
+    background:var(--saffron);color:#3a2000;border:0;box-shadow:0 6px 16px rgba(0,0,0,.25);
+    display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;
+    cursor:pointer;z-index:25;
+  }
+  .fab:active{transform:scale(.94);}
+</style>
+</head>
+<body>
+
+<div class="device">
+  <div class="notch"></div>
+  <div class="statusbar"><span>9:41</span><span>किसान सेवा · 4G &#9679;&#9679;&#9679;&#9679;</span></div>
+  <div class="tricolor"><span class="s"></span><span class="w"></span><span class="g"></span></div>
+
+  <div class="appbar">
+    <span class="mark">
+      <svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#0B3D66" stroke-width="1.4"/><g stroke="#0B3D66" stroke-width="1"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/><line x1="18.5" y1="5.5" x2="5.5" y2="18.5"/></g><circle cx="12" cy="12" r="1.6" fill="#0B3D66"/></svg>
+    </span>
+    <span class="titles">
+      <p class="name">Kadak Bhav</p>
+      <p class="sub" data-i18n="tagline">Digital seva for the farmer</p>
+    </span>
+    <button class="icon-btn" id="translateBtn" aria-label="Translate">A/अ</button>
+    <button class="icon-btn" aria-label="Notifications">&#128276;</button>
+  </div>
+
+  <div class="id-strip">
+    <span>&#9989;</span>
+    <span data-i18n="idverified">Farmer ID verified · KB-4471-2291</span>
+  </div>
+
+  <div class="content">
+
+    <div class="view active" id="view-home">
+      <div class="ticker-wrap">
+        <div class="ticker">
+          <span>ONION 2140 ▲</span><span>TOMATO 980 ▼</span><span>WHEAT 2310 ▲</span><span>POTATO 1150 ▲</span><span>SOYBEAN 4620 ▼</span>
+          <span>ONION 2140 ▲</span><span>TOMATO 980 ▼</span><span>WHEAT 2310 ▲</span><span>POTATO 1150 ▲</span><span>SOYBEAN 4620 ▼</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <p class="lbl" data-i18n="hero_lbl">Today's recommendation</p>
+        <h2 data-i18n="hero_title">Hold onions 2 more days — price rising at Azadpur mandi</h2>
+        <span class="btn" data-i18n="hero_btn">View strategy</span>
+      </div>
+
+      <p class="section-title" data-i18n="services_title">Services</p>
+      <div class="grid2">
+        <div class="tile"><div class="ic">₹</div><h3 data-i18n="s1_t">Net realization</h3><p data-i18n="s1_d">true profit calc</p></div>
+        <div class="tile"><div class="ic">➜</div><h3 data-i18n="s2_t">Sell strategy</h3><p data-i18n="s2_d">where, when, whom</p></div>
+        <div class="tile"><div class="ic">◎</div><h3 data-i18n="s3_t">Mandi score</h3><p data-i18n="s3_d">live opportunity rank</p></div>
+        <div class="tile"><div class="ic">▣</div><h3 data-i18n="s4_t">Produce twin</h3><p data-i18n="s4_d">harvest matching</p></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-services">
+      <p class="section-title" data-i18n="allservices_title">All services</p>
+      <div class="list-card"><div class="ic">₹</div><div><h3 data-i18n="s1_t">Net realization</h3><p data-i18n="ls1_d">True profit after logistics, storage, quality and risk.</p></div></div>
+      <div class="list-card"><div class="ic">➜</div><div><h3 data-i18n="s2_t">Sell strategy</h3><p data-i18n="ls2_d">Where, when and to whom to sell your lot.</p></div></div>
+      <div class="list-card"><div class="ic">◎</div><div><h3 data-i18n="s3_t">Mandi score</h3><p data-i18n="ls3_d">Live market rank from price, demand and arrivals.</p></div></div>
+      <div class="list-card"><div class="ic">▣</div><div><h3 data-i18n="s4_t">Produce twin</h3><p data-i18n="ls4_d">Models your harvest to match the best market.</p></div></div>
+      <div class="list-card"><div class="ic">⇶</div><div><h3 data-i18n="s5_t">Multi-market split</h3><p data-i18n="ls5_d">Splits lots across top buyers to raise returns.</p></div></div>
+      <div class="list-card"><div class="ic">⬡</div><div><h3 data-i18n="s6_t">Verified buyers</h3><p data-i18n="ls6_d">Matches you with buyers and logistics partners.</p></div></div>
+    </div>
+
+    <div class="view" id="view-alerts">
+      <p class="section-title" data-i18n="alerts_title">Early warnings</p>
+      <div class="list-card warn"><div class="ic">!</div><div><h3 data-i18n="a1_t">Tomato arrivals up 38%</h3><p data-i18n="a1_d">Rates may drop tomorrow at your nearest mandi.</p></div></div>
+      <div class="list-card warn"><div class="ic">!</div><div><h3 data-i18n="a2_t">Onion demand rising</h3><p data-i18n="a2_d">Azadpur mandi price trending up this week.</p></div></div>
+      <div class="list-card"><div class="ic">&#10003;</div><div><h3 data-i18n="a3_t">Wheat sale completed</h3><p data-i18n="a3_d">Sold 4.2 tonnes at rs 2,310 per quintal.</p></div></div>
+    </div>
+
+    <div class="view" id="view-profile">
+      <div class="profile-card">
+        <div class="avatar">RK</div>
+        <h2 data-i18n="p_name">Ramesh Kumar</h2>
+        <p data-i18n="p_loc">Nashik district, Maharashtra</p>
+        <span class="verified" data-i18n="p_verified">✓ ID verified</span>
+      </div>
+      <div class="row-item"><span data-i18n="p_land">Land holding</span><span>3.2 acres</span></div>
+      <div class="row-item"><span data-i18n="p_crop">Primary crop</span><span data-i18n="p_cropval">Onion</span></div>
+      <div class="row-item"><span data-i18n="p_lang">Language</span><span id="langLabel">English</span></div>
+      <div class="row-item"><span data-i18n="p_sales">Lots sold</span><span>24</span></div>
+    </div>
+
+  </div>
+
+  <button class="fab" id="fabTranslate" aria-label="Translate">&#127760;</button>
+
+  <div class="bottomnav">
+    <button class="navbtn active" data-view="view-home"><span class="ic">&#8962;</span><span data-i18n="nav_home">Home</span></button>
+    <button class="navbtn" data-view="view-services"><span class="ic">&#9776;</span><span data-i18n="nav_services">Services</span></button>
+    <button class="navbtn" data-view="view-alerts"><span class="ic">&#9888;</span><span data-i18n="nav_alerts">Alerts</span></button>
+    <button class="navbtn" data-view="view-profile"><span class="ic">&#9787;</span><span data-i18n="nav_profile">Profile</span></button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.navbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.navbtn').forEach(function(b){b.classList.remove('active');});
+      document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
+      btn.classList.add('active');
+      document.getElementById(btn.getAttribute('data-view')).classList.add('active');
+    });
+  });
+
+  var i18n = {
+    en: {
+      tagline:"Digital seva for the farmer", idverified:"Farmer ID verified · KB-4471-2291",
+      hero_lbl:"Today's recommendation", hero_title:"Hold onions 2 more days — price rising at Azadpur mandi", hero_btn:"View strategy",
+      services_title:"Services", allservices_title:"All services", alerts_title:"Early warnings",
+      s1_t:"Net realization", s1_d:"true profit calc", ls1_d:"True profit after logistics, storage, quality and risk.",
+      s2_t:"Sell strategy", s2_d:"where, when, whom", ls2_d:"Where, when and to whom to sell your lot.",
+      s3_t:"Mandi score", s3_d:"live opportunity rank", ls3_d:"Live market rank from price, demand and arrivals.",
+      s4_t:"Produce twin", s4_d:"harvest matching", ls4_d:"Models your harvest to match the best market.",
+      s5_t:"Multi-market split", ls5_d:"Splits lots across top buyers to raise returns.",
+      s6_t:"Verified buyers", ls6_d:"Matches you with buyers and logistics partners.",
+      a1_t:"Tomato arrivals up 38%", a1_d:"Rates may drop tomorrow at your nearest mandi.",
+      a2_t:"Onion demand rising", a2_d:"Azadpur mandi price trending up this week.",
+      a3_t:"Wheat sale completed", a3_d:"Sold 4.2 tonnes at rs 2,310 per quintal.",
+      p_name:"Ramesh Kumar", p_loc:"Nashik district, Maharashtra", p_verified:"✓ ID verified",
+      p_land:"Land holding", p_crop:"Primary crop", p_cropval:"Onion", p_lang:"Language", p_sales:"Lots sold",
+      nav_home:"Home", nav_services:"Services", nav_alerts:"Alerts", nav_profile:"Profile"
+    },
+    hi: {
+      tagline:"किसान के लिए डिजिटल सेवा", idverified:"किसान आईडी सत्यापित · KB-4471-2291",
+      hero_lbl:"आज की सलाह", hero_title:"प्याज़ 2 दिन और रोकें — आज़ादपुर मंडी में भाव बढ़ रहा है", hero_btn:"रणनीति देखें",
+      services_title:"सेवाएं", allservices_title:"सभी सेवाएं", alerts_title:"चेतावनियां",
+      s1_t:"शुद्ध लाभ", s1_d:"असली मुनाफा गणना", ls1_d:"लॉजिस्टिक्स, भंडारण, गुणवत्ता और जोखिम के बाद असली मुनाफा।",
+      s2_t:"बिक्री रणनीति", s2_d:"कहाँ, कब, किसे", ls2_d:"अपनी फसल कहाँ, कब और किसे बेचें, स्पष्ट सलाह।",
+      s3_t:"मंडी स्कोर", s3_d:"लाइव अवसर रैंकिंग", ls3_d:"कीमत, मांग और आवक के आधार पर लाइव बाज़ार रैंक।",
+      s4_t:"फसल डिजिटल ट्विन", s4_d:"फसल मिलान", ls4_d:"आपकी फसल का मॉडल बनाकर सबसे अच्छा बाज़ार खोजता है।",
+      s5_t:"मल्टी-मार्केट बंटवारा", ls5_d:"अधिक रिटर्न के लिए माल कई खरीदारों में बांटता है।",
+      s6_t:"सत्यापित खरीदार", ls6_d:"आपको सत्यापित खरीदारों और लॉजिस्टिक्स से जोड़ता है।",
+      a1_t:"टमाटर की आवक 38% बढ़ी", a1_d:"आपकी नज़दीकी मंडी में कल भाव गिर सकता है।",
+      a2_t:"प्याज़ की मांग बढ़ रही है", a2_d:"आज़ादपुर मंडी में इस हफ्ते भाव बढ़ रहा है।",
+      a3_t:"गेहूं की बिक्री पूरी हुई", a3_d:"4.2 टन रु 2,310 प्रति क्विंटल में बेचा गया।",
+      p_name:"रमेश कुमार", p_loc:"नासिक जिला, महाराष्ट्र", p_verified:"✓ आईडी सत्यापित",
+      p_land:"भूमि क्षेत्रफल", p_crop:"मुख्य फसल", p_cropval:"प्याज़", p_lang:"भाषा", p_sales:"बेचे गए लॉट",
+      nav_home:"होम", nav_services:"सेवाएं", nav_alerts:"चेतावनी", nav_profile:"प्रोफ़ाइल"
+    }
+  };
+  var currentLang = 'en';
+  function applyLang(lang){
+    currentLang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      if(i18n[lang][key]) el.textContent = i18n[lang][key];
+    });
+    document.getElementById('langLabel').textContent = lang === 'en' ? 'English' : 'हिन्दी';
+  }
+  function toggleLang(){ applyLang(currentLang === 'en' ? 'hi' : 'en'); }
+  document.getElementById('translateBtn').addEventListener('click', toggleLang);
+  document.getElementById('fabTranslate').addEventListener('click', toggleLang);
+</script>
+
+</body>
+</html>
